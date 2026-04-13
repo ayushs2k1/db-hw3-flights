@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Flight {{ flight.flight_number }} &mdash; {{ flight.departure_date }}{% endblock %}
+
+{% block content %}
+<a href="/" class="back-link">&larr; Back to Search</a>
+
+<div class="card">
+  <h2>Flight {{ flight.flight_number }} &mdash; {{ flight.departure_date }}</h2>
+
+  <table style="margin-bottom: 1.5rem;">
+    <thead>
+      <tr>
+        <th>Airline</th>
+        <th>Origin</th>
+        <th>Destination</th>
+        <th>Departure Time (GMT)</th>
+        <th>Duration</th>
+        <th>Aircraft</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ flight.airline_name }}</td>
+        <td>{{ flight.origin_code }}</td>
+        <td>{{ flight.dest_code }}</td>
+        <td>{{ flight.departure_time | string | truncate(5, True, '') }}</td>
+        <td>{{ flight.duration }}</td>
+        <td>{{ flight.plane_type }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Seat Availability</h2>
+
+  {% set pct = (flight.booked_seats / flight.capacity * 100) | round(1) %}
+
+  <div class="stat-grid">
+    <div class="stat-box">
+      <div class="value">{{ flight.capacity }}</div>
+      <div class="label">Total Capacity</div>
+    </div>
+    <div class="stat-box">
+      <div class="value" style="color: #e53e3e;">{{ flight.booked_seats }}</div>
+      <div class="label">Booked Seats</div>
+    </div>
+    <div class="stat-box">
+      <div class="value" style="color: {% if flight.available_seats == 0 %}#e53e3e{% elif pct >= 80 %}#d69e2e{% else %}#38a169{% endif %};">
+        {{ flight.available_seats }}
+      </div>
+      <div class="label">Available Seats</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 1.5rem;">
+    <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: #4a5568; margin-bottom: 0.3rem;">
+      <span>Occupancy</span>
+      <span>{{ pct }}%</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar"
+           style="width: {{ pct }}%;
+                  background: {% if pct >= 90 %}#e53e3e{% elif pct >= 70 %}#d69e2e{% else %}#38a169{% endif %};">
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 1.25rem;">
+    {% if flight.available_seats == 0 %}
+      <span class="badge badge-red">Fully Booked</span>
+    {% elif pct >= 80 %}
+      <span class="badge badge-yellow">Almost Full</span>
+    {% else %}
+      <span class="badge badge-green">Seats Available</span>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

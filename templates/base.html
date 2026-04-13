@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Flight Search{% endblock %}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f0f4f8;
+      color: #1a202c;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1a56db;
+      color: #fff;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.02em; }
+    header span { font-size: 1.6rem; }
+
+    main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .card h2 { font-size: 1.15rem; font-weight: 600; margin-bottom: 1.25rem; color: #2d3748; }
+
+    .form-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; min-width: 140px; }
+    label { font-size: 0.8rem; font-weight: 600; color: #4a5568; text-transform: uppercase; letter-spacing: 0.05em; }
+    select, input[type="date"] {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      background: #f7fafc;
+      transition: border-color 0.15s;
+    }
+    select:focus, input[type="date"]:focus { outline: none; border-color: #1a56db; background: #fff; }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      background: #1a56db;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #1648b8; }
+    .btn-sm { padding: 0.35rem 0.85rem; font-size: 0.85rem; }
+    .btn-secondary { background: #4a5568; }
+    .btn-secondary:hover { background: #2d3748; }
+
+    .alert {
+      padding: 0.75rem 1rem;
+      border-radius: 7px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    .alert-error { background: #fff5f5; border: 1px solid #fc8181; color: #c53030; }
+    .alert-info  { background: #ebf8ff; border: 1px solid #90cdf4; color: #2b6cb0; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th { background: #edf2f7; color: #4a5568; font-weight: 600; padding: 0.6rem 0.75rem;
+         text-align: left; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    td { padding: 0.65rem 0.75rem; border-bottom: 1px solid #e2e8f0; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f7fafc; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-green  { background: #c6f6d5; color: #276749; }
+    .badge-yellow { background: #fefcbf; color: #744210; }
+    .badge-red    { background: #fed7d7; color: #9b2c2c; }
+
+    .back-link { display: inline-block; margin-bottom: 1rem; color: #1a56db; text-decoration: none; font-size: 0.9rem; }
+    .back-link:hover { text-decoration: underline; }
+
+    .stat-grid { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    .stat-box {
+      flex: 1; min-width: 120px;
+      background: #f7fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      text-align: center;
+    }
+    .stat-box .value { font-size: 2rem; font-weight: 700; color: #1a56db; }
+    .stat-box .label { font-size: 0.78rem; color: #718096; margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .progress-bar-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; margin-top: 0.5rem; overflow: hidden; }
+    .progress-bar { height: 100%; border-radius: 999px; transition: width 0.3s; }
+  </style>
+</head>
+<body>
+  <header>
+    <span>✈</span>
+    <h1>Airline Flight Search</h1>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
